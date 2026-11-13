@@ -1,0 +1,183 @@
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.about {
+    min-height: 100vh;
+    background-color: #FAF2E8;
+    padding: 150px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+.header {
+    font-family: "Jetbrains Mono Regular";
+    font-size: 48px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 48px;
+    line-height: 1.2;
+    max-width: 900px;
+}
+
+/* ===== БЛОК С ОПИСАНИЕМ ===== */
+.description {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* ===== ИНФОРМАЦИОННЫЙ БЛОК ===== */
+.ordinaryInfo {
+    background: linear-gradient(135deg, #e8e8e8 0%, #f5f0eb 100%);
+    border-radius: 12px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    font-family: "Golos Regular";
+}
+
+.slogan {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.ordinaryInfo p {
+    font-size: 20px;
+    color: #555555;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== КНОПКА СОЗДАТЬ ТУРНИР ===== */
+.createBtn {
+    background-color: #FF8000;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.createBtn:hover {
+    background-color: #e65100;
+}
+
+.createBtn:active {
+    transform: scale(0.97);
+}
+
+/* ===== СТАТИСТИКА ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+}
+
+.tounamentStats,
+.comandsStats,
+.matchesStats {
+    flex: 1;
+}
+
+.statItem {
+    background: linear-gradient(135deg, #f0f0f0 0%, #f9f4ef 100%);
+    border-radius: 12px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.statItem:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.statNumber {
+    font-size: 28px;
+    font-weight: 700;
+    color: #FF8000;
+    font-family: "Jetbrains Mono Regular";
+    font-style: italic;
+}
+
+.statLabel {
+    font-size: 16px;
+    color: #555555;
+    text-align: center;
+    line-height: 1.3;
+    font-family: "Golos Regular"
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .about {
+        padding: 150px 16px 40px;
+    }
+
+    .header {
+        font-size: 32px;
+        margin-bottom: 32px;
+    }
+
+    .ordinaryInfo {
+        padding: 28px 20px;
+    }
+
+    .slogan {
+        font-size: 20px;
+    }
+
+    .ordinaryInfo p {
+        font-size: 14px;
+    }
+
+    .createBtn {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .statItem {
+        padding: 24px 20px;
+    }
+
+    .statNumber {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        font-size: 28px;
+    }
+
+    .slogan {
+        font-size: 18px;
+    }
+
+    .statNumber {
+        font-size: 22px;
+    }
+}

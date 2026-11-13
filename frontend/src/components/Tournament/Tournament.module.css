@@ -1,0 +1,268 @@
+.page {
+    min-height: 100vh;
+    background-color: #faf3e9;
+    padding: 150px 24px 60px;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 1420px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* ---------- Заголовок ---------- */
+
+.title {
+    margin: 0;
+    font-size: 64px;
+    line-height: 1.1;
+    font-family: "JetBrains Mono Regular";
+    font-weight: 400;
+    letter-spacing: -1px;
+    color: #111;
+}
+
+/* ---------- Информация ---------- */
+
+.info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 36px;
+
+    font-family: "Golos Regular";
+
+    margin-top: 10px;
+    min-height: 30px;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 10px;
+    color: #111;
+}
+
+.sportIcon {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background-color: #e4e0da;
+}
+
+.sportType {
+    font-family: "Golos Regular";
+    font-size: 16px;
+}
+
+/* ---------- Бейджи ---------- */
+
+.badge {
+    height: 20px;
+    min-width: 92px;
+    padding: 5px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+    color: #222;
+}
+
+.formatBadge {
+    background-color: #dcdcdc;
+}
+
+.statusBadge {
+    min-width: 67px;
+    background-color: #dcdcdc;
+}
+
+/* ---------- Панель команд ---------- */
+
+.teamsPanel {
+    width: 100%;
+    max-width: 1180px;
+    height: 60px;
+
+    margin-top: 13px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 30px;
+
+    box-sizing: border-box;
+
+    font-family: "Golos Regular";
+
+    background-color: #fff;
+    border: 1px solid #ddd6ce;
+    border-radius: 7px;
+}
+
+/* ---------- Поле команды ---------- */
+
+.teamInputWrapper {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.teamInput {
+    max-width: 210px;
+    height: 30px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ddd6ce;
+    border-radius: 6px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    background-color: #fff;
+}
+
+.teamInput::placeholder {
+    color: #8c8883;
+    text-transform: lowercase;
+}
+
+.teamInput:focus {
+    border-color: #aaa;
+}
+
+/* ---------- Кнопка + ---------- */
+
+.addButton {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #cfc9c2;
+    border-radius: 6px;
+
+    background-color: #fff;
+
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 300;
+
+    color: #222;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.addButton:hover {
+    background-color: #f2eee9;
+}
+
+.addButton:active {
+    transform: scale(0.94);
+}
+
+/* ---------- Счётчик команд ---------- */
+
+.teamCount {
+    margin-left: 25px;
+
+    font-size: 16px;
+    color: #222;
+}
+
+/* ---------- Счётчик матчей ---------- */
+
+.matchesCount {
+    margin-left: auto;
+
+    font-size: 16px;
+    color: #222;
+}
+
+/* ---------- Кнопка начала турнира ---------- */
+
+.startTournamentBtn {
+    margin-left: auto;
+    background-color: #ff800f;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 10px;
+    font-family: "Golos Regular";
+    font-weight: 690;
+    font-size: 16px;
+    transition: background-color 0.2s, transform 0.1s;
+    color: #222;
+    cursor: pointer;
+}
+
+.startTournamentBtn:hover {
+    background-color: #e65100;
+}
+
+.startTournamentBtn:active {
+    transform: scale(0.97);
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 600px) {
+    .page {
+        padding-top: 150px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .info {
+        gap: 15px;
+    }
+
+    .teamsPanel {
+        height: auto;
+        min-height: 35px;
+        padding: 7px 9px;
+
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .teamCount {
+        margin-left: 0;
+    }
+
+    .matchesCount {
+        width: 100%;
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,52 @@
+import { Body, Controller, Post, Get, UseGuards, Request, Query, ParseIntPipe, Param, Patch } from '@nestjs/common';
+import { TournamentsService } from './tournaments.service.js';
+import { CreateTournamentDTO } from './tournaments.dto.js';
+import { AuthGuard } from '../auth/auth.guard.js';
+import type { AuthRequest } from '../auth/auth.controller.js';
+import { TournamentType } from '../generated/prisma/enums.js';
+
+@Controller('tournaments')
+export class TournamentsController {
+  constructor(private readonly tournamentsService: TournamentsService) { }
+
+  @UseGuards(AuthGuard)
+  @Post('create')
+  create(
+    @Body() dto: CreateTournamentDTO,
+    @Request() req: AuthRequest,
+  ) {
+    return this.tournamentsService.create(dto, req.user.userId);
+  }
+
+  @Get()
+  findAll() {
+    return this.tournamentsService.findAll();
+  }
+
+  @Get("search")
+  findByNameAndType(@Query('title') searchString: string, @Query("type") type?: TournamentType) {
+    return this.tournamentsService.findByNameAndType(searchString, type);
+  }
+
+
+  @UseGuards(AuthGuard)
+  @Get('my')
+  findMyTournaments(@Request() req: AuthRequest) {
+    return this.tournamentsService.findByCreatorId(req.user.userId);
+  }
+
+  @Get(":id")
+  findById(@Param("id", ParseIntPipe) id: number) {
+    return this.tournamentsService.findById(id);
+  }
+
+  @Patch(":id/end")
+  endTournament(@Param("id", ParseIntPipe) id: number){
+    return this.tournamentsService.endTournament(id)
+  }
+
+  @Post(':id/start')
+  startTournament(@Param("id", ParseIntPipe) id: number) {
+    return this.tournamentsService.startTournament(id)
+  }
+}

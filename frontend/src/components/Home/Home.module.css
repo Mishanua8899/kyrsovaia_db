@@ -1,0 +1,77 @@
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 56px);
+    padding: 60px 24px;
+    background-color: #FAF2E8;
+    text-align: center;
+}
+
+.title {
+    font-family: "JetBrains Mono Regular";
+    font-size: 48px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.subtitle {
+    font-family: "Golos Regular";
+    font-size: 16px;
+    color: #000;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 500px;
+}
+
+.ctaBtn {
+    background-color: #FF8000;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 32px;
+    font-family: "JetBrains Mono Regular";
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-bottom: 60px;
+}
+
+.ctaBtn:hover {
+    background-color: #e65100;
+}
+
+.ctaBtn:active {
+    transform: scale(0.97);
+}
+
+.stats {
+    margin-left: 30px;
+    display: flex;
+    gap: 100px;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.statNumber {
+    font-size: 32px;
+
+    color: #FF8000;
+    font-family: "Jetbrains Mono Regular";
+    font-style: italic;
+}
+
+.statLabel {
+    font-family: "Golos Regular";
+    font-size: 20px;
+    color: #000;
+}

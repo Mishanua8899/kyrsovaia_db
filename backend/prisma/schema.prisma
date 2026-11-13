@@ -1,0 +1,163 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// === ENUMS ===
+
+enum Role {
+  ORGANIZER
+  SUPER_ADMIN
+}
+
+enum TournamentType {
+  SINGLE_ELIMINATION
+  CHAMPIONSHIP
+}
+
+enum TournamentStatus {
+  REGISTRATION
+  IN_PROGRESS
+  FINISHED
+}
+
+enum SportType {
+  FOOTBALL
+  BASKETBALL
+}
+
+enum MatchSlot {
+  P1
+  P2
+}
+
+// === MODELS ===
+
+model User {
+  id           Int      @id @default(autoincrement())
+  nickname     String   @db.VarChar(50)
+  email        String   @unique @db.VarChar(100)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         Role     @default(ORGANIZER)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+
+  tournaments Tournament[]
+
+  @@map("users")
+}
+
+model Team {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(100)
+  tournamentId Int      @map("tournament_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+
+  members TeamMember[]
+
+  matchesAsTeam1 TournamentMatch[] @relation("MatchTeam1")
+  matchesAsTeam2 TournamentMatch[] @relation("MatchTeam2")
+  matchesWon     TournamentMatch[] @relation("MatchWinner")
+
+  @@map("teams")
+}
+
+model TeamMember {
+  id         Int    @id @default(autoincrement())
+  teamId     Int    @map("team_id")
+  playerName String @map("player_name") @db.VarChar(100)
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  stats MatchPlayerStat[]
+
+  @@map("team_members")
+}
+
+model Tournament {
+  id              Int              @id @default(autoincrement())
+  title           String           @db.VarChar(150)
+  type            TournamentType
+  status          TournamentStatus? @default(REGISTRATION)
+  sportType       SportType        @map("sport_type")
+  maxParticipants Int              @default(16) @map("max_participants")
+  creatorId       Int              @map("creator_id")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamp(0)
+
+  creator         User             @relation(fields: [creatorId], references: [id], onDelete: Restrict)
+
+  teams           Team[]
+
+  rounds          TournamentRound[]
+
+  @@map("tournaments")
+}
+model MatchPlayerStat {
+  matchId     Int @map("match_id")
+  playerId    Int @map("player_id")
+  goalsScored Int @default(0) @map("goals_scored")
+
+  match  TournamentMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player TeamMember      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([matchId, playerId])
+  @@map("match_player_stats")
+}
+
+model TournamentRound {
+  id           Int    @id @default(autoincrement())
+  tournamentId Int    @map("tournament_id")
+  roundNumber  Int    @map("round_number")
+  name         String @db.VarChar(100)
+
+  tournament Tournament        @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  matches    TournamentMatch[]
+
+  @@map("tournament_rounds")
+}
+
+model TournamentMatch {
+  id Int @id @default(autoincrement())
+
+  roundId            Int @map("round_id")
+  matchNumberInRound Int @map("match_number_in_round")
+
+  team1Id Int? @map("team_1_id")
+  team2Id Int? @map("team_2_id")
+
+  team1Score Int? @map("team_1_score")
+  team2Score Int? @map("team_2_score")
+
+  winnerId Int? @map("winner_id")
+
+  nextMatchId   Int?       @map("next_match_id")
+  nextMatchSlot MatchSlot? @map("next_match_slot")
+
+  scheduledAt DateTime? @map("scheduled_at") @db.DateTime(0)
+
+  round TournamentRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  team1 Team? @relation("MatchTeam1", fields: [team1Id], references: [id], onDelete: SetNull)
+
+  team2 Team? @relation("MatchTeam2", fields: [team2Id], references: [id], onDelete: SetNull)
+
+  winner Team? @relation("MatchWinner", fields: [winnerId], references: [id], onDelete: SetNull)
+
+  nextMatch TournamentMatch? @relation("NextMatchRelation", fields: [nextMatchId], references: [id], onDelete: SetNull)
+
+  previousMatches TournamentMatch[] @relation("NextMatchRelation")
+
+  playerStats MatchPlayerStat[]
+
+  @@map("tournament_matches")
+}

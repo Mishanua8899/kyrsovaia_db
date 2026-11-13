@@ -1,0 +1,356 @@
+.dialog {
+    position: relative;
+    z-index: 1000;
+}
+
+/* Затемнение */
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+}
+
+/* Контейнер */
+
+.modalContainer {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    overflow-y: auto;
+}
+
+/* Модальное окно */
+
+.modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 450px;
+
+    box-sizing: border-box;
+
+    padding: 23px;
+
+    background: #11180e;
+
+    border: 1px solid #3d4a2b;
+    border-radius: 17px;
+
+    color: #f1f3ec;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(121, 151, 56, 0.05);
+}
+
+/* Верхняя часть */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 21px;
+}
+
+/* Бейдж */
+
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+
+  height: 24px;
+
+  padding: 0 10px;
+
+  border-radius: 12px;
+
+  background: #242d18;
+  border: 1px solid #3b451e;
+
+  color: #ff8500;
+  font-family: "Golos Regular";
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* Кнопка закрытия */
+
+.closeButton {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #344126;
+  border-radius: 9px;
+
+  background: #192010;
+  color: #6d765e;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.closeButton:hover {
+  background: #242e18;
+  border-color: #4b5a2d;
+  color: #b7bea9;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid #ff8500;
+  outline-offset: 2px;
+}
+
+
+.closeButton img {
+  width: 10px;
+  height: 10px;
+}
+
+/* Форма */
+
+.form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+/* Строка из двух полей */
+
+.row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 21px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 19px;
+}
+
+/* Поле */
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.field label {
+  color: #d9ddd1;
+
+  font-family: "Golos Regular";
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* Input */
+
+.field input {
+  width: 100%;
+  height: 41px;
+
+  box-sizing: border-box;
+
+  padding: 0 13px;
+
+  border: 1px solid #513710;
+  border-radius: 11px;
+
+  outline: none;
+
+  background: #0b1009;
+  color: #f1f3ec;
+
+  font-family: "Golos Regular";
+  font-family: inherit;
+  font-size: 16px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field input:hover {
+  border-color: #674914;
+}
+
+.field input:focus {
+  border-color: #ff8500;
+
+  box-shadow: 0 0 0 2px rgba(255, 133, 0, 0.1);
+}
+
+/* Убираем стрелки у number */
+
+.field input[type="number"]::-webkit-inner-spin-button,
+.field input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.field input[type="number"] {
+    appearance: textfield;
+}
+
+/* Обертка select */
+
+.selectWrapper {
+    position: relative;
+}
+
+/* Сам select */
+
+.selectWrapper select {
+    width: 100%;
+    height: 41px;
+
+    box-sizing: border-box;
+
+    padding: 0 32px 0 11px;
+
+    border: 1px solid #513710;
+    border-radius: 9px;
+
+    outline: none;
+
+    background-color: #0b1009;
+    color: #f1f3ec;
+
+    font-family: "Golos Regular";
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    appearance: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.selectWrapper::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    right: 13px;
+
+    width: 0;
+    height: 0;
+
+    transform: translateY(-25%);
+
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid #d9ddd1;
+
+    pointer-events: none;
+}
+
+.selectWrapper select:hover {
+    border-color: #674914;
+}
+
+.selectWrapper select:focus {
+    border-color: #ff8500;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 133, 0, 0.08);
+}
+
+/* Выпадающий список */
+
+.selectWrapper select option {
+    background: #11180e;
+    color: #f1f3ec;
+}
+
+/* Кнопка создания */
+
+.submitButton {
+    width: 100%;
+    height: 42px;
+
+    margin-top: 4px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #ff8500;
+    color: #10130c;
+
+    font-family: "Golos Regular";
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(255, 133, 0, 0.12);
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.submitButton:hover {
+    background: #ff941f;
+
+    box-shadow:
+        0 10px 25px rgba(255, 133, 0, 0.18);
+}
+
+.submitButton:active {
+    transform: translateY(1px);
+}
+
+.submitButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+
+/* Адаптив */
+
+@media (max-width: 480px) {
+    .modal {
+        max-width: 100%;
+        padding: 21px;
+    }
+
+    .row {
+        gap: 12px;
+    }
+}

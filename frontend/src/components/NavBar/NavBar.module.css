@@ -1,0 +1,390 @@
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 100px;
+  background-color: #111111;
+  border-bottom: 1px solid #1e1e1e;
+  font-family: "Golos Regular";
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+}
+
+/* ===== ЛОГОТИП ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  background-color: #f57c00;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoDot {
+  width: 12px;
+  height: 12px;
+  background-color: #111111;
+  border-radius: 50%;
+}
+
+.logoText {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+/* ===== НАВИГАЦИЯ (ДЕСКТОП) ===== */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: 32px;
+}
+
+.navLink {
+  color: #999999;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: #ffffff;
+}
+
+.navLinkActive {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ===== ПРАВЫЙ БЛОК (ДЕСКТОП) ===== */
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.socialBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 6px 14px 6px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.socialBtn:hover {
+  background-color: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
+.socialIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2a2a2a;
+  flex-shrink: 0;
+}
+
+.socialIcon img {
+  width: 14px;
+  height: 14px;
+}
+
+.socialLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #cccccc;
+  text-transform: uppercase;
+}
+
+/* ===== КНОПКА РЕГИСТРАЦИИ ===== */
+.registerBtn {
+  background-color: #f57c00;
+  color: #ffffff;
+  border: none;
+  height: 50px;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.registerBtn:hover {
+  background-color: #e65100;
+}
+
+/* ===== БУРГЕР-КНОПКА (МОБИЛЬНАЯ) ===== */
+.burgerBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  /* Подстройте под размер вашей иконки */
+  height: 30px;
+  transition: opacity 0.2s;
+}
+
+
+.burgerBtn img {
+  width: 24px;
+  height: 24px;
+}
+
+.burgerLine {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #f57c00;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Анимация бургера в крестик */
+.burgerLineOpen:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.burgerLineOpen:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.burgerLineOpen:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-decoration: none;
+  color: inherit;
+}
+
+.userAvatar {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background-color: #f57c00;
+  color: #111111;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.userNickname {
+  color: #ffffff;
+  font-family: "Golos Regular";
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mobileMenuOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  padding: 24px;
+  animation: slideDown 0.3s ease;
+}
+
+.mobileMenuHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  background-color: #f57c00;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #111111;
+  transition: background-color 0.2s;
+}
+
+.closeBtn:hover {
+  background-color: #e65100;
+}
+
+.closeBtn img {
+  width: 24px;
+  height: 24px;
+}
+
+.mobileMenuContent {
+  display: flex;
+  flex-direction: column;
+  margin-top: 100px;
+  gap: 32px;
+  font-family: "Golos Regular";
+}
+
+.mobileLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 20px;
+}
+
+.mobileNavLink {
+  color: #999999;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.mobileNavLink:hover {
+  color: #ffffff;
+}
+
+.mobileNavLinkActive {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mobileSocials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobileSocialBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.mobileSocialBtn img {
+  width: 24px;
+  height: 24px;
+}
+
+.mobileSocialBtn:hover {
+  color: #ffffff;
+}
+
+/* ===== УТИЛИТЫ ДЛЯ АДАПТИВА ===== */
+.desktopOnly {
+  display: flex;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+
+/* ===== MEDIA QUERIES ===== */
+@media (max-width: 768px) {
+  .desktopOnly {
+    display: none !important;
+  }
+
+  .mobileOnly {
+    display: block !important;
+  }
+
+  .burgerBtn {
+    display: flex;
+  }
+
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .registerBtn.mobileOnly {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}

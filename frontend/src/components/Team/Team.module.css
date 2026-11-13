@@ -1,0 +1,222 @@
+.teamContainer {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    align-items: flex-start;
+    justify-content: space-between;
+    background-color: #FAF2E8;
+    padding: 150px 60px 40px 60px;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.teamTitle {
+    font-size: 64px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+    font-family: 'JetBrains Mono Regular';
+}
+
+.Header {
+    margin-bottom: 32px;
+}
+
+.addPlayerBtn {
+    background-color: #FF8000;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Golos Regular';
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.addPlayerBtn:hover {
+    background-color: #e67300;
+}
+
+.playersList {
+    width: 500px;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.playerRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.playerIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.playerIcon img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.playerName {
+    margin-left: 20px;
+    font-family: "Golos Regular";
+    font-size: 16px;
+    font-weight: 500;
+    color: #1a1a1a;
+    line-height: 1.4;
+}
+
+.playerRow:hover {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    margin: 0 -8px;
+    padding: 8px;
+}
+
+.deleteButton {
+    height: 35px;
+    width: 35px;
+    position: absolute;
+    right: 16px;
+
+    background: #FF0000;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.deleteButton:hover {
+    background-color: rgba(255, 68, 68, 0.1);
+}
+
+.playerRow:hover .deleteButton {
+    opacity: 1;
+}
+
+.tournamentBlock {
+    flex: 1;
+    max-width: 500px;
+}
+
+.tournamentHeader {
+    font-family: 'JetBrains Mono Regular';
+    font-size: 32px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin: 0 0 24px 0;
+    text-align: center;
+}
+
+/* Адаптив для планшетов */
+@media (max-width: 1024px) {
+    .teamContainer {
+        padding: 150px 40px 40px 60px;
+        gap: 40px;
+    }
+
+    .teamTitle {
+        font-size: 48px;
+    }
+
+    .tournamentHeader {
+        font-size: 28px;
+        text-align: left;
+    }
+}
+
+/* Адаптив для мобильных устройств */
+@media (max-width: 768px) {
+    .teamContainer {
+        padding: 150px 24px 24px 24px;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .teamTitle {
+        font-size: 36px;
+    }
+
+    .addPlayerBtn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    .playersList,
+    .tournamentBlock {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .playersList {
+        padding: 20px;
+    }
+
+    .tournamentHeader {
+        font-size: 24px;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .playerName {
+        font-size: 14px;
+    }
+}
+
+/* Адаптив для маленьких экранов */
+@media (max-width: 480px) {
+    .teamContainer {
+        padding: 150px 16px 16px 16px;
+    }
+
+    .teamTitle {
+        font-size: 28px;
+    }
+
+    .playersList {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .playerRow {
+        gap: 12px;
+    }
+
+    .playerIcon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .playerName {
+        font-size: 13px;
+    }
+
+    .tournamentHeader {
+        font-size: 20px;
+    }
+}

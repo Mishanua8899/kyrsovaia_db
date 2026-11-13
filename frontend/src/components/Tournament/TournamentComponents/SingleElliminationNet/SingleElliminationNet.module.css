@@ -1,0 +1,211 @@
+.playoffTable {
+    --bg-primary: #16181d;
+    --bg-secondary: #1f222a;
+    --bg-hover: #2a2d38;
+    --border-color: #2d313d;
+    --text-primary: #f1f3f5;
+    --text-secondary: #8b92a5;
+    --accent-color: #4caf50; /* Цвет для победителя (если добавишь логику) */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Контейнер таблицы --- */
+.playoffTable {
+    
+    width: 100%;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    overflow-x: auto; /* Скролл, если раундов много */
+    box-shadow: var(--shadow);
+    font-family: "Golos Regular";
+    /* Кастомный скроллбар */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.playoffTable::-webkit-scrollbar {
+    height: 8px;
+}
+
+.playoffTable::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.playoffTable::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+
+/* --- Контент (Обертка для раундов) --- */
+.playoffTableContent {
+    display: flex;
+    gap: 48px; /* Расстояние между раундами */
+    min-width: max-content;
+    padding: 16px 0;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* --- Раунд (Колонка) --- */
+.playoffTableTour {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px; /* Расстояние между матчами в раунде */
+    min-width: 240px;
+}
+
+/* --- Группа матчей --- */
+.playoffTableGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* --- Пара (Один матч) --- */
+.playoffTablePair {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.playoffTablePair:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Строка команды --- */
+.playoffTeamRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    transition: background-color 0.2s ease;
+}
+
+.playoffTeamRow:first-child {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.playoffTeamRow:hover {
+    background-color: var(--bg-hover);
+}
+
+/* Если хочешь подсвечивать победителя, можно добавить класс через JS 
+   и использовать это:
+.playoffTeamRow.winner {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+.playoffTeamRow.winner .playoffTableLeftTeam,
+.playoffTeamRow.winner .playoffTableRightTeam {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+*/
+
+/* --- Названия команд --- */
+.playoffTableLeftTeam,
+.playoffTableRightTeam {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Многоточие для длинных названий */
+    flex: 1;
+    padding-right: 12px;
+    line-height: 1.4;
+}
+
+/* --- Счет --- */
+.scoredGoals {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+/* --- Подсветка победителя --- */
+.playoffTeamRow.winner {
+    background-color: rgba(76, 175, 80, 0.08); /* Легкий зеленый фон */
+}
+
+.playoffTeamRow.winner .playoffTableLeftTeam,
+.playoffTeamRow.winner .playoffTableRightTeam {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+.playoffTeamRow.winner .scoredGoals {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+/* --- Кнопка заполнения счета (вместо пустого места) --- */
+.editScoreBtn {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px dashed var(--border-color);
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0; /* Убираем стандартные паддинги кнопки */
+}
+
+.editScoreBtn:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    background-color: rgba(76, 175, 80, 0.1);
+    transform: scale(1.05);
+}
+
+/* --- Заглушка для команд, которые еще не определились --- */
+.tbd {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 13px;
+}
+
+/* Адаптив для мобильных устройств */
+@media (max-width: 768px) {
+    .playoffTable {
+        padding: 16px;
+    }
+    
+    .playoffTableContent {
+        gap: 32px;
+    }
+    
+    .playoffTableTour {
+        min-width: 200px;
+    }
+    
+    .playoffTablePair {
+        width: 200px;
+    }
+    
+    .playoffTeamRow {
+        padding: 10px 12px;
+    }
+}

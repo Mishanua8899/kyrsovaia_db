@@ -1,0 +1,372 @@
+.profile {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 150px 60px;
+    background-color: #FAF2E8;
+    box-sizing: border-box;
+}
+
+/* =========================
+   Заголовок
+========================= */
+
+.title {
+    margin: 0 0 14px;
+
+    font-family: "JetBrains Mono Regular";
+    font-size: 64px;
+    line-height: 1.1;
+    font-weight: 600;
+
+    color: #050505;
+}
+
+/* =========================
+   Карточка пользователя
+========================= */
+
+.userCard {
+    width: 100%;
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 20px 28px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    font-family: "Golos Regular";
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.12);
+
+    margin-bottom: 14px;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #ff7800;
+
+    color: #000000;
+    font-family: "Golos Bold";
+
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.userInfo {
+    margin-left: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.userInfo h2 {
+    margin: 0;
+
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.userInfo span {
+    font-size: 16px;
+    line-height: 1.2;
+
+    color: #111111;
+}
+
+/* =========================
+   Статистика
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 94px;
+
+    margin-bottom: 16px;
+}
+
+.statCard {
+    height: 75px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    border-radius: 11px;
+
+    box-sizing: border-box;
+}
+
+.statNumber {
+    font-family: "JetBrains Mono Regular";
+    font-size: 32px;
+    line-height: 1.1;
+
+    color: #ff7800;
+
+    margin-bottom: 6px;
+}
+
+.statTitle {
+    font-family: "Golos Regular";
+    font-size: 15px;
+    line-height: 1.1;
+
+    color: #111111;
+}
+
+/* =========================
+   Турниры
+========================= */
+
+.tournaments {
+    width: calc((100% - 188px) / 3 * 2 + 94px);
+
+    background: #ffffff;
+
+    border-radius: 11px;
+
+    overflow: hidden;
+}
+
+/* Верхняя часть */
+
+.tournamentsHeader {
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 14px 0 22px;
+
+    font-family: "Golos Regular";
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #dedede;
+}
+
+.tournamentsTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 16px;
+}
+
+.count {
+    min-width: 18px;
+    height: 30px;
+    width: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 5px;
+
+    box-sizing: border-box;
+
+    border-radius: 6px;
+
+    background: #dedede;
+
+    font-size: 16px;
+}
+
+/* Кнопка */
+
+.createButton {
+    border: none;
+
+    padding: 10px 17px;
+
+    border-radius: 7px;
+
+    background: #ff7800;
+
+    color: #000000;
+
+    font-family: "Golos Bold";
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.createButton:hover {
+    background: #ff8a26;
+}
+
+.createButton:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   Список турниров
+========================= */
+
+.tournament {
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #dedede;
+}
+
+.tournament:last-child {
+    border-bottom: none;
+}
+
+.tournamentIcon {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #e7e7e7;
+
+    font-size: 13px;
+}
+
+.tournamentIcon img {
+    height: 25px;
+    width: 25px;
+}
+
+.tournamentInfo {
+    margin-left: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 75px;
+}
+
+.tournamentName {
+    font-size: 16px;
+    font-family: "Golos Regular";
+    line-height: 1.1;
+}
+
+.tournamentLink{
+    text-decoration: none;
+}
+
+.tournamentType {
+    font-size: 12px;
+    line-height: 1.1;
+    font-family: "Golos Regular";
+    color: #333333;
+}
+
+/* Статус */
+
+.status {
+    margin-left: 18px;
+
+    padding: 3px 11px;
+
+    border-radius: 8px;
+
+    background: #f5ede5;
+    font-family: "Golos Regular";
+    font-size: 12px;
+
+    color: #333333;
+}
+
+.empty {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    font-family: "Golos Regular";
+    font-size: 12px;
+}
+
+/* =========================
+   Адаптив
+========================= */
+
+
+
+@media (max-width: 768px) {
+    .profile {
+        padding: 150px 20px;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .statCard {
+        height: 70px;
+    }
+
+    .tournaments {
+        width: 100%;
+    }
+}
+
+@media (max-width: 450px) {
+    .userCard {
+        padding: 16px 18px;
+    }
+
+    .userInfo {
+        margin-left: 14px;
+    }
+
+    .tournamentsHeader {
+        padding-left: 15px;
+    }
+
+    .tournament {
+        padding: 0 14px;
+    }
+}

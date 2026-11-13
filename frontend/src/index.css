@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+}
+
+@font-face {
+  font-family: 'Golos Regular';
+  src: url('./fonts/Golos-Text_Regular.ttf');
+}
+
+@font-face {
+  font-family: 'Golos Bold';
+  src: url('./fonts/Golos-Text_Bold.ttf');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Regular';
+  src: url('./fonts/JetBrainsMono-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Regular';
+  src: url('./fonts/JetBrainsMonoNL-Bold.ttf');
+}

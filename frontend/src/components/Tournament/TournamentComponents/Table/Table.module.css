@@ -1,0 +1,275 @@
+.tableContainer {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    background-color: #fff;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+/* ---------- Шапка ---------- */
+.table thead tr {
+    background-color: #FF8000;
+}
+
+.table th,
+.table td {
+    font-size: 16px;
+    font-family: "Golos Regular";
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.table th {
+    box-sizing: border-box;
+    font-weight: 600;
+    color: #000;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    height: 45px;
+    top: 0;
+    z-index: 10;
+}
+
+/* ---------- Первая колонка (номер) ---------- */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+    font-family: "Golos Regular";
+    font-weight: 600;
+    background-color: inherit;
+    z-index: 5;
+    width: 50px;
+}
+
+/* ---------- Вторая колонка (команда) — выравнивание по левому краю ---------- */
+.table td:nth-child(2) {
+    text-align: left;
+}
+
+/* ---------- Заголовки колонок команд (1, 2, 3, 4...) ---------- */
+.matchHeader {
+    min-width: 90px;
+}
+
+/* ---------- Первая строка — бежевый фон ---------- */
+.trFirst {
+    background-color: #FAF2E8;
+}
+
+/* ---------- Hover эффект для строк ---------- */
+.table tbody tr:hover {
+    background-color: #FAF2E8;
+}
+
+.table tbody tr:hover td:nth-child(1) {
+    background-color: #FAF2E8;
+}
+
+/* ---------- Ячейка с названием команды ---------- */
+.tdTeam {
+    max-width: 150px;
+    min-width: 120px;
+    position: relative;
+    padding-right: 40px;
+    font-weight: 600;
+    color: #1a1a1a;
+    white-space: nowrap;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.teamName {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: #1a1a1a;
+    white-space: nowrap;
+}
+
+.teamLink
+{
+    text-decoration: none;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: #1a1a1a;
+    white-space: nowrap;
+
+}
+/* ---------- Кнопка удаления ---------- */
+.deleteBtn {
+    height: 35px;
+    width: 35px;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #FF0000;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deleteBtn img {
+    width: 25px;
+    height: 25px;
+}
+
+.tdTeam:hover .deleteBtn {
+    opacity: 1;
+}
+
+.deleteBtn:hover {
+    background-color: rgba(255, 68, 68, 0.1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ---------- Ячейка пересечения команды с самой собой ---------- */
+.selfMatch {
+    background-color: #f0f0f0;
+    color: #bbb;
+    font-size: 1.2rem;
+    font-weight: bold;
+    user-select: none;
+}
+
+/* ---------- Счет сыгранного матча ---------- */
+.tdScorePlayed {
+    font-weight: 700;
+    color: #000;
+}
+
+/* ---------- Счет несыгранного матча ("ввести") ---------- */
+.tdScorePending {
+    color: #888;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ---------- Место и Очки ---------- */
+.tdRank,
+.tdPoints {
+    font-weight: 700;
+    color: #000;
+    font-size: 1.1rem;
+}
+
+/* ---------- Кнопка ввода счета (если нужна) ---------- */
+.inputButton {
+    background-color: transparent;
+    border: 1px dashed #ccc;
+    color: #888;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.inputButton:hover {
+    border-color: #1565c0;
+    color: #1565c0;
+    background-color: #f0f7ff;
+}
+
+/* Призовые места */
+.prizeFirst {
+    background-color: #ffd700 !important; 
+    font-weight: 600;
+    box-shadow: 
+        0 0 12px rgba(255, 215, 0, 0.6),     
+        0 0 4px rgba(255, 215, 0, 0.8),      
+        inset 0 1px 0 rgba(255, 255, 255, 0.5); 
+    border-radius: 4px;
+}
+
+.prizeFirst:hover {
+    background-color: #ffed4e !important;
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 8px rgba(255, 215, 0, 1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.prizeSecond {
+    background-color: #c0c0c0 !important; 
+    font-weight: 600;
+    box-shadow: 
+        0 0 12px rgba(192, 192, 192, 0.6),
+        0 0 4px rgba(192, 192, 192, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+}
+
+.prizeSecond:hover {
+    background-color: #d8d8d8 !important;
+    box-shadow: 
+        0 0 20px rgba(192, 192, 192, 0.8),
+        0 0 8px rgba(192, 192, 192, 1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.prizeThird {
+    background-color: #cd7f32 !important;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 
+        0 0 12px rgba(205, 127, 50, 0.6),
+        0 0 4px rgba(205, 127, 50, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.prizeThird:hover {
+    background-color: #e0924a !important;
+    box-shadow: 
+        0 0 20px rgba(205, 127, 50, 0.8),
+        0 0 8px rgba(205, 127, 50, 1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.prizeFirst,
+.prizeSecond,
+.prizeThird {
+    transition: 
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.prizeFirst .tdRank,
+.prizeSecond .tdRank,
+.prizeThird .tdRank {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.prizeFirst .tdRank {
+    background-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+.prizeSecond .tdRank {
+    background-color: #c0c0c0;
+    box-shadow: 0 0 10px rgba(192, 192, 192, 0.7);
+}
+
+.prizeThird .tdRank {
+    background-color: #cd7f32;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(205, 127, 50, 0.7);
+}
