@@ -58,6 +58,9 @@ export function Table({ tournament, standigs = [], onDeleteTeam, isOwner, onMatc
                         const standing = standigs.find((standing) => team.id === standing.teamId);
                         const standingIndex = standigs.findIndex((standing) => team.id === standing.teamId) == -1 ? 0 : standigs.findIndex((standing) => team.id === standing.teamId) + 1;
                         const prizeClass = isFinished && standingIndex > 0 ? getPrizeClass(standingIndex) : '';
+
+                        const diff = standing?.goalDifference || 0;
+                        const diffClass = diff > 0 ? styles.diffPositive : diff < 0 ? styles.diffNegative : '';
                         return (
                             <tr
                                 key={team.id}
@@ -65,7 +68,21 @@ export function Table({ tournament, standigs = [], onDeleteTeam, isOwner, onMatc
                             >
                                 <td className={styles.tdNumber}>{rowIndex + 1}</td>
                                 <td className={styles.tdTeam}>
-                                    <NavLink to={`/tournaments/team/${team.id}`} className={styles.teamLink}>{team.name}</NavLink>
+                                    <NavLink to={`/tournaments/team/${team.id}`} className={styles.teamLink}>
+                                        <div className={styles.teamName}>
+                                            {team.name}
+                                        </div>
+
+                                        {standing && (
+                                            <div className={styles.teamStats}>
+                                                <span>{standing.goalsFor}-{standing.goalsAgainst}</span>
+                                                <span className={styles.dot}>•</span>
+                                                <span className={diffClass}>
+                                                    {diff > 0 ? '+' : ''}{diff}
+                                                </span>
+                                            </div>
+                                        )}
+                                    </NavLink>
                                     {isOwner && isRegistration && (
                                         <button
                                             className={styles.deleteBtn}
@@ -112,7 +129,7 @@ export function Table({ tournament, standigs = [], onDeleteTeam, isOwner, onMatc
                                                 isPlayed ? (
                                                     <NavLink
                                                         to={`/matches/${match.id}`}
-                                                        style={{ color: 'inherit', textDecoration: 'none' }} 
+                                                        style={{ color: 'inherit', textDecoration: 'none' }}
                                                     >
                                                         <strong>{teamScore}:{opponentScore}</strong>
                                                     </NavLink>

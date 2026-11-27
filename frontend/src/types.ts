@@ -121,15 +121,37 @@ export interface Standings {
     goalDifference: number;
 }
 
+export interface TeamMember {
+    id: number;
+    playerName: string;
+}
+
+export interface PlayerStat {
+    id: number;
+    matchId: number;
+    playerId: number;
+    goalsScored: number;
+    player: TeamMember; 
+}
+
 export interface MatchData {
-  id: number;
-  team1Score: number | null;
-  team2Score: number | null;
-  team1: { id: number; name: string } | null;
-  team2: { id: number; name: string } | null;
-  round: {
-    tournament: Tournament;
-  };
+    id: number;
+    team1Score: number | null;
+    team2Score: number | null;
+    team1: {
+        id: number;
+        name: string;
+        members: TeamMember[]; 
+    } | null;
+    team2: {
+        id: number;
+        name: string;
+        members: TeamMember[];
+    } | null;
+    playerStats: PlayerStat[]; 
+    round: {
+        tournament: Tournament;
+    };
 }
 
 

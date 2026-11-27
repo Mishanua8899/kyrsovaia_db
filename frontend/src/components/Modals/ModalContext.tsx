@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 
-export type ModalType = 'registration' | 'create tournament' | 'create application' | 'add player' | 'fill match' | 'add roaster' | null;
+export type ModalType = 'registration' | 'create tournament' | 'create application' | 'add player' | 'fill match' | 'add roaster' | 'add match protocol' | null;
 
 export interface MatchModalData {
   matchId: number;

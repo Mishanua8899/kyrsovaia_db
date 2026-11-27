@@ -74,24 +74,27 @@ export function Profile() {
                                     className={styles.tournament}
                                     key={tournament.id}
                                 >
-                                    <div className={styles.tournamentIcon}>
-                                        {tournament.sportType === "FOOTBALL" &&
-                                            <img src={footLogo} alt="" width={25} height={25} />
-                                        }
+                                    <div style={{display: "flex"}}>
+                                        <div className={styles.tournamentIcon}>
+                                            {tournament.sportType === "FOOTBALL" &&
+                                                <img src={footLogo} alt="" width={25} height={25} />
+                                            }
 
-                                        {tournament.sportType === "BASKETBALL" &&
-                                            <img src={basketLogo} alt="" width={25} height={25} />
-                                        }
+                                            {tournament.sportType === "BASKETBALL" &&
+                                                <img src={basketLogo} alt="" width={25} height={25} />
+                                            }
+                                        </div>
+                                        <div className={styles.tournamentInfo}>
+                                            <span className={styles.tournamentName}>
+                                                {tournament.title}
+                                            </span>
+                                            <span className={styles.tournamentType}>
+                                                {tournament.type === "CHAMPIONSHIP" && "Чемпионат"}
+                                                {tournament.type === "SINGLE_ELIMINATION" && "Плейофф"}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div className={styles.tournamentInfo}>
-                                        <span className={styles.tournamentName}>
-                                            {tournament.title}
-                                        </span>
-                                        <span className={styles.tournamentType}>
-                                            {tournament.type === "CHAMPIONSHIP" && "Чемпионат"}
-                                            {tournament.type === "SINGLE_ELIMINATION" && "Плейофф"}
-                                        </span>
-                                    </div>
+
                                     <span className={styles.status}>
                                         {tournament.status === "REGISTRATION" && "Регистрация"}
                                         {tournament.status === "IN_PROGRESS" && "Идет"}
