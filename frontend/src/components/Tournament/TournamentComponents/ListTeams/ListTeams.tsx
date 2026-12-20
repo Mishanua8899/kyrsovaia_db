@@ -23,7 +23,7 @@ export function ListTeams({ teams, onDeleteTeam, isOwner }: ListTeamsProps) {
                 <div key={team.id} className={styles.team}>
                     <div className={styles.teamRow}>
                         <p className={styles.number}>{index + 1}</p>
-                        <NavLink to={`/touranments/team/${team.id}`}><span className={styles.teamName}>{team.name}</span></NavLink>
+                        <NavLink className={styles.NavLink} to={`/tournaments/team/${team.id}`}><span className={styles.teamName}>{team.name}</span></NavLink>
                     </div>
                     {isOwner &&
                         <button className={styles.deleteButton}>

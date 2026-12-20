@@ -14,7 +14,7 @@ export function Tournament() {
     const { user } = useAuth();
     const { tournament, standings, newTeamName, refetch, setNewTeamName, handleAddTeam, handleMatchUpdate, handleStartTournament, getCountMatchesInTournament } = useTournament(id)
 
-    const { isOwner } = useOwnerChecker(user?.id ?? 0, tournament?.creatorId ?? 0);
+    const { isOwner } = useOwnerChecker(user?.id ?? 0, tournament?.creatorId ?? 0, user?.role);
 
     if (!tournament) {
         return <div>Загрузка...</div>;

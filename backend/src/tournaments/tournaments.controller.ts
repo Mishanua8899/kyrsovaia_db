@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Get, UseGuards, Request, Query, ParseIntPipe, Param, Patch } from '@nestjs/common';
+import { Body, Controller, Post, Get, UseGuards, Request, Query, ParseIntPipe, Param, Patch, Delete } from '@nestjs/common';
 import { TournamentsService } from './tournaments.service.js';
 import { CreateTournamentDTO } from './tournaments.dto.js';
 import { AuthGuard } from '../auth/auth.guard.js';
@@ -35,13 +35,22 @@ export class TournamentsController {
     return this.tournamentsService.findByCreatorId(req.user.userId);
   }
 
+  @UseGuards(AuthGuard)
+  @Delete('delete/:id')
+  async deleteTournament(
+    @Param('id', ParseIntPipe) id: number,
+    @Request() req: AuthRequest,
+  ) {
+    return this.tournamentsService.deleteTournament(id, req.user);
+  }
+
   @Get(":id")
   findById(@Param("id", ParseIntPipe) id: number) {
     return this.tournamentsService.findById(id);
   }
 
   @Patch(":id/end")
-  endTournament(@Param("id", ParseIntPipe) id: number){
+  endTournament(@Param("id", ParseIntPipe) id: number) {
     return this.tournamentsService.endTournament(id)
   }
 

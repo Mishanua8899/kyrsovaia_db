@@ -18,7 +18,7 @@ export function Team() {
     const tournamentId: string | undefined = team?.tournamentId.toString();
     const { tournament } = useTournament(tournamentId)
 
-    const { isOwner } = useOwnerChecker(user?.id, tournament?.creatorId)
+    const { isOwner } = useOwnerChecker(user?.id, tournament?.creatorId, user?.role)
 
     if (!tournament) {
         return;
@@ -78,7 +78,7 @@ export function Team() {
 
             <div className={styles.tournamentBlock}>
                 <h2 className={styles.tournamentHeader}>Участие в турнире</h2>
-                <TournamentCard tournament={tournament} formatDate={formatDate} />
+                <TournamentCard tournament={tournament} formatDate={formatDate} isDeletable={false}/>
             </div>
         </div>
 

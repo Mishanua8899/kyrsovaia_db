@@ -2,7 +2,9 @@ import styles from "./Tournaments.module.css"
 import searchLogo from "../../icons/icons8-лупа-50.png"
 import { TournamentCard } from "./TournamentCard/TournamentCard";
 import { useTournaments } from "../../hooks/useTournaments";
+import { useAuth } from "../../context/AuthContext";
 export function Tournaments() {
+    const {user} = useAuth()
     const { handleFormatChange, handleSearchChange, tournaments, formatDate, visibleCount, handleLoadMore } = useTournaments()
     return (
         <div className={styles.tournamentsContainer}>
@@ -38,7 +40,7 @@ export function Tournaments() {
                     <div className={styles.noTournaments}>Турниры не найдены</div>
                 ) : (
                     tournaments.slice(0, visibleCount).map((tournament) => (
-                        <TournamentCard key={tournament.id} tournament={tournament} formatDate={formatDate} />
+                        <TournamentCard key={tournament.id} tournament={tournament} formatDate={formatDate} isDeletable={user?.role === "SUPER_ADMIN"} />
                     ))
                 )}
             </div>

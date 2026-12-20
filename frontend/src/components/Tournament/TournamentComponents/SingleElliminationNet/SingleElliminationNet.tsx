@@ -32,7 +32,16 @@ export function SingleEliminationNet({ tournament, onMatchUpdate, isOwner }: Pro
                                         {/* --- Строка Команды 1 --- */}
                                         <div className={`${styles.playoffTeamRow} ${isTeam1Winner ? styles.winner : ''}`}>
                                             <div className={styles.playoffTableLeftTeam}>
-                                                {match.team1?.name || <span className={styles.tbd}>Ожидается...</span>}
+                                                {match.team1 ? (
+                                                    <NavLink
+                                                        to={`/tournaments/team/${match.team1.id}`}
+                                                        style={{ textDecoration: "none", color: "inherit" }}
+                                                    >
+                                                        {match.team1.name}
+                                                    </NavLink>
+                                                ) : (
+                                                    <span className={styles.tbd}>Ожидается...</span>
+                                                )}
                                             </div>
 
                                             {match.team1Score != null ? (
@@ -55,7 +64,16 @@ export function SingleEliminationNet({ tournament, onMatchUpdate, isOwner }: Pro
                                         {/* --- Строка Команды 2 --- */}
                                         <div className={`${styles.playoffTeamRow} ${isTeam2Winner ? styles.winner : ''}`}>
                                             <div className={styles.playoffTableRightTeam}>
-                                                {match.team2?.name || <span className={styles.tbd}>Ожидается...</span>}
+                                                {match.team2 ? (
+                                                    <NavLink
+                                                        to={`/tournaments/team/${match.team2.id}`}
+                                                        style={{ textDecoration: "none", color: "inherit" }}
+                                                    >
+                                                        {match.team2.name}
+                                                    </NavLink>
+                                                ) : (
+                                                    <span className={styles.tbd}>Ожидается...</span>
+                                                )}
                                             </div>
 
                                             {match.team2Score != null ? (

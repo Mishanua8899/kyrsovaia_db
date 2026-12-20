@@ -1,8 +1,10 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 import type { Standings, Tournament as TournamentType } from "../types";
 export function useTournament(id: string | undefined) {
+    const navigate = useNavigate();
     const [newTeamName, setNewTeamName] = useState("");
 
     const [tournament, setTournament] = useState<TournamentType | null>(null);
@@ -118,6 +120,16 @@ export function useTournament(id: string | undefined) {
         }
     }, [newTeamName, id, refetch]);
 
+    const handleDeleteTournament = useCallback(async () => {
+        if (!id) return;
+        try {
+            await axios.delete(`http://localhost:3000/api/tournaments/delete/${id}`);
+            navigate("/tournaments", { replace: true });
+        } catch (err) {
+            console.error("Ошибка при удалении турнира:", err);
+        }
+    }, [id, navigate]);
+
     const handleMatchUpdate = useCallback(async () => {
         const updatedTournament = await refetch();
 
@@ -157,6 +169,7 @@ export function useTournament(id: string | undefined) {
         handleAddTeam,
         handleStartTournament,
         handleMatchUpdate,
+        handleDeleteTournament,
         getCountMatchesInTournament,
     }
 }

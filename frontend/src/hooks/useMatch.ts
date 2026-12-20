@@ -45,12 +45,26 @@ export function useMatch(id: string | undefined) {
         });
     };
 
+    const handleOpenUpdateMatch = () => {
+        if (!match) return;
+
+        openModal('fill match', { 
+            matchId: match.id,
+            firstTeamName: match.team1?.name || 'Команда 1',
+            secondTeamName: match.team2?.name || 'Команда 2',
+            onSuccess: () => {
+                refetchMatch(); 
+            },
+        });
+    };
+
     return {
         match,
         isLoading,
         error,
         formatDate,
         handleOpenProtocolModal,
+        handleOpenUpdateMatch, 
         refetchMatch,
     };
 }

@@ -63,6 +63,11 @@
     color: #1a1a1a;
 }
 
+.NavLink {
+    text-decoration: none;
+    color: black;
+}
+
 .deleteButton {
     height: 35px;
     width: 35px;

@@ -1,13 +1,17 @@
 import { NavLink } from "react-router-dom";
 import styles from "../Tournaments.module.css";
 import type { Tournament } from "../../../types";
+import deleteImg from "../../../icons/icons8-крестик-78.png"
+import { useTournament } from "../../../hooks/useTournament";
 
 type Props = {
     tournament: Tournament;
     formatDate: (dateString: string) => string;
+    isDeletable: boolean
 };
 
-export function TournamentCard({ tournament, formatDate }: Props) {
+export function TournamentCard({ tournament, formatDate, isDeletable }: Props) {
+    const { handleDeleteTournament } = useTournament(String(tournament.id))
     return (
         <NavLink
             to={`/tournaments/${tournament.id}`}
@@ -43,6 +47,22 @@ export function TournamentCard({ tournament, formatDate }: Props) {
                     </span>
                 </div>
             </div>
-        </NavLink>
+            {isDeletable && (
+                <button
+                    type="button"
+                    className={styles.deleteTournament}
+                    onClick={() => {
+                        if (confirm(`Удалить турнир «${tournament.title}»?`)) {
+                            handleDeleteTournament();
+                        }
+                    }}
+                    title="Удалить турнир"
+                >
+                    <img src={deleteImg} alt="Удалить" />
+                </button>
+            )
+            }
+
+        </NavLink >
     );
 }

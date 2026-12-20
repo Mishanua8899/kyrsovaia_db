@@ -20,7 +20,7 @@ export interface User {
     nickname: string;
     email: string;
     createdAt: Date;
-
+    role: string;
     tournaments?: Tournament[];
 }
 

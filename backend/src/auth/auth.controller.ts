@@ -12,7 +12,7 @@ import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { SignInDto } from './auth.dto.js';
 
-interface JwtPayload {
+export interface JwtPayload {
   userId: number;
   role: string;
 }

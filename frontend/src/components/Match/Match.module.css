@@ -4,8 +4,8 @@
 .container {
     box-sizing: border-box;
     background-color: #FAF2E8;
-    padding: 120px 60px 40px 60px; /* Немного уменьшил верхний отступ для десктопа */
-    min-height: 100vh;
+    padding: 120px 70px 40px 70px; /* Немного уменьшил верхний отступ для десктопа */
+    height: 101vh;
     width: 100%;
     margin: 0 auto;
     display: flex;
@@ -60,7 +60,7 @@
   display: flex;
   flex-direction: column;
   align-items: center; /* Центрируем название и блок со статистикой */
-  min-width: 150px;
+  min-width: 130px;
 }
 
 .teamName {
@@ -73,7 +73,6 @@
     text-transform: capitalize;
     width: 100%;
     text-align: center;
-    /* Обрезаем текст, если он слишком длинный */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -97,7 +96,6 @@
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    margin-bottom: 60px;
     transition: background-color 0.2s;
     white-space: nowrap;
 }
@@ -132,6 +130,44 @@
     font-size: 24px;
 }
 
+.buttonGroup {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.protocolBtn {
+    background-color: #2a2a2a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.updateBtn {
+    background-color: #2a2a2a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.updateBtn:hover {
+    background-color: #000;
+}
+
 
 @media (max-width: 1024px) {
     .container {
@@ -155,6 +191,7 @@
 
     .scoreBoard {
         gap: 15px;
+       
     }
 
     .teamName {
@@ -199,5 +236,11 @@
         font-size: 14px;
         width: 100%;
         max-width: 250px;
+    }
+    .buttonGroup {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin-bottom: 40px;
     }
 }

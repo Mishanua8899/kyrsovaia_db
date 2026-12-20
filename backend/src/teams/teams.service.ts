@@ -39,13 +39,23 @@ export class TeamsService {
 
     async CreateTeamInTournament(dto: CreateTeamDTO) {
         const tournament = await this.prisma.tournament.findUnique({
-            where: { id: dto.tournamentId }
+            where: { id: dto.tournamentId },
+            include:{
+                teams: true
+            }
         });
 
         if (!tournament) throw new NotFoundException("Турнир не найден");
         if (tournament.status !== 'REGISTRATION') {
             throw new BadRequestException("Регистрация команд закрыта");
         }
+
+        const dublicateTeam = tournament.teams.find((team) => team.name === dto.name);
+        if(dublicateTeam)
+        {
+            throw new BadRequestException("Такая команды уже есть")
+        }
+
 
         const teamsCount = await this.prisma.team.count({ where: { tournamentId: dto.tournamentId } });
         if (teamsCount >= tournament.maxParticipants) {

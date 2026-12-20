@@ -4,6 +4,7 @@ import { CreateTournamentDTO } from './tournaments.dto.js';
 import { contains } from 'class-validator';
 import { TournamentType } from '../generated/prisma/enums.js';
 import { MatchesService } from '../matches/matches.service.js';
+import { JwtPayload } from '../auth/auth.controller.js';
 
 @Injectable()
 export class TournamentsService {
@@ -22,6 +23,32 @@ export class TournamentsService {
                 creatorId: userId,
             },
         });
+    }
+
+    async deleteTournament(tournamentId: number, user: JwtPayload) {
+        const tournament = await this.prisma.tournament.findUnique({
+            where: { id: tournamentId },
+            select: { id: true, creatorId: true },
+        });
+
+        if (!tournament) {
+            throw new NotFoundException('Турнир не найден');
+        }
+
+        const isOwner = tournament.creatorId === user?.userId;
+        const isSuperAdmin = user?.role === 'SUPER_ADMIN';
+
+        if (!isOwner && !isSuperAdmin) {
+            throw new ForbiddenException(
+                'Только создатель турнира или SUPER_ADMIN может удалить турнир',
+            );
+        }
+
+        await this.prisma.tournament.delete({
+            where: { id: tournamentId },
+        });
+
+        return { deleted: true, id: tournamentId };
     }
 
     async findAll() {

@@ -32,9 +32,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
             if (decoded.exp) {
                 return Date.now() >= decoded.exp * 1000;
             }
-            return false; 
+            return false;
         } catch (e) {
-            return true; 
+            return true;
         }
     };
 
@@ -69,49 +69,56 @@ export function AuthProvider({ children }: AuthProviderProps) {
             await getProfile(token);
         } catch (error) {
             console.error("Ошибка авторизации:", error);
-            logout(); 
+            logout();
         }
     };
 
     useEffect(() => {
+        const requestInterceptor = axios.interceptors.request.use(
+            (config) => {
+                const token = localStorage.getItem("access_token");
+                if (token) {
+                    config.headers.Authorization = `Bearer ${token}`;
+                }
+                return config;
+            },
+            (error) => Promise.reject(error)
+        );
 
-        const interceptor = axios.interceptors.response.use(
+        const responseInterceptor = axios.interceptors.response.use(
             (response) => response,
             (error) => {
                 if (error.response?.status === 401) {
                     console.warn("Сессия истекла (401). Выполняется автоматический выход...");
                     logout();
-                    
-                    // Опционально: можно добавить редирект на страницу логина
-                    // window.location.href = "/login"; 
                 }
                 return Promise.reject(error);
             }
         );
 
-        // 3. ПРОВЕРКА ТОКЕНА ПРИ ЗАГРУЗКЕ ПРИЛОЖЕНИЯ
+        const cleanup = () => {
+            axios.interceptors.request.eject(requestInterceptor);
+            axios.interceptors.response.eject(responseInterceptor);
+        };
+
         const token = localStorage.getItem("access_token");
 
         if (!token) {
             setIsLoading(false);
-            return () => axios.interceptors.response.eject(interceptor);
+            return cleanup;
         }
 
-        // Если токен протух, даже не пытаемся делать запрос к /api/users
         if (isTokenExpired(token)) {
             logout();
             setIsLoading(false);
-            return () => axios.interceptors.response.eject(interceptor);
+            return cleanup;
         }
 
         login(token).finally(() => {
             setIsLoading(false);
         });
 
-        // Очистка перехватчика при размонтировании компонента
-        return () => {
-            axios.interceptors.response.eject(interceptor);
-        };
+        return cleanup;
     }, []);
 
     return (
