@@ -22,7 +22,6 @@ export function SingleEliminationNet({ tournament, onMatchUpdate, isOwner }: Pro
                     <div key={round.id} className={styles.playoffTableTour}>
                         <div className={styles.playoffTableGroup}>
                             {round.matches?.map((match) => {
-                                // Определяем победителя для подсветки
                                 const isTeam1Winner = match.winnerId === match.team1Id;
                                 const isTeam2Winner = match.winnerId === match.team2Id;
 
@@ -61,7 +60,6 @@ export function SingleEliminationNet({ tournament, onMatchUpdate, isOwner }: Pro
                                             )}
                                         </div>
 
-                                        {/* --- Строка Команды 2 --- */}
                                         <div className={`${styles.playoffTeamRow} ${isTeam2Winner ? styles.winner : ''}`}>
                                             <div className={styles.playoffTableRightTeam}>
                                                 {match.team2 ? (

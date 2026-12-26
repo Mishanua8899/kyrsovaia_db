@@ -8,7 +8,6 @@ import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor() {
-    // Передаем строку подключения НАПРЯМУЮ (убедитесь, что DATABASE_URL есть в .env)
     const adapter = new PrismaMariaDb({
       host: process.env.DATABASE_HOST,
       user: process.env.DATABASE_USER,

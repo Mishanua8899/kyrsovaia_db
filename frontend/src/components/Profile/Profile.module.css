@@ -323,6 +323,37 @@
     font-size: 12px;
 }
 
+.logoutButton {
+    margin-left: auto;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ff7800;
+    color: #111111;
+
+    font-family: "Golos Bold";
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.logoutButton:hover {
+    background: #ff7700cc;
+}
+
+.logoutButton:active {
+    transform: scale(0.97);
+}
+
 /* =========================
    Адаптив
 ========================= */

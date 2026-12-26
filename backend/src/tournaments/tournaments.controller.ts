@@ -49,13 +49,21 @@ export class TournamentsController {
     return this.tournamentsService.findById(id);
   }
 
+  @UseGuards(AuthGuard)
   @Patch(":id/end")
-  endTournament(@Param("id", ParseIntPipe) id: number) {
-    return this.tournamentsService.endTournament(id)
+  endTournament(
+    @Param("id", ParseIntPipe) id: number,
+    @Request() req: AuthRequest,
+  ) {
+    return this.tournamentsService.endTournament(id, req.user);
   }
 
+  @UseGuards(AuthGuard)
   @Post(':id/start')
-  startTournament(@Param("id", ParseIntPipe) id: number) {
-    return this.tournamentsService.startTournament(id)
+  startTournament(
+    @Param("id", ParseIntPipe) id: number,
+    @Request() req: AuthRequest,
+  ) {
+    return this.tournamentsService.startTournament(id, req.user);
   }
 }

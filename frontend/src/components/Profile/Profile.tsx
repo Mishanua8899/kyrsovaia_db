@@ -4,13 +4,17 @@ import footLogo from "../../icons/icons8-футбольный-мяч-50 1.png"
 import basketLogo from "../../icons/free-icon-basketball-ball-variant-33838.png"
 import { useProfileData } from "../../hooks/useProfileData";
 import { useModal } from "../Modals/ModalContext";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export function Profile() {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const { openModal } = useModal()
     const { tournaments, teamsCount, matchesCount } = useProfileData(user)
-
+    const handleLogout = () => {
+        logout();
+        navigate("/");
+    };
     return (
         <main className={styles.profile}>
             <h1 className={styles.title}>Профиль</h1>
@@ -26,6 +30,14 @@ export function Profile() {
                         {new Date(user?.createdAt).toLocaleDateString("ru-RU")}
                     </span>
                 </div>
+
+                <button
+                    type="button"
+                    className={styles.logoutButton}
+                    onClick={handleLogout}
+                >
+                    Выйти
+                </button>
             </section>
 
             <section className={styles.stats}>
@@ -74,7 +86,7 @@ export function Profile() {
                                     className={styles.tournament}
                                     key={tournament.id}
                                 >
-                                    <div style={{display: "flex"}}>
+                                    <div style={{ display: "flex" }}>
                                         <div className={styles.tournamentIcon}>
                                             {tournament.sportType === "FOOTBALL" &&
                                                 <img src={footLogo} alt="" width={25} height={25} />

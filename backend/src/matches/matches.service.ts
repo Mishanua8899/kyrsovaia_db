@@ -1,8 +1,6 @@
-import { BadRequestException, Injectable, MethodNotAllowedException, NotFoundException, ForbiddenException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma.service.js';
-import type { TournamentMatch } from '../generated/prisma/client.js';
 import { UpdateMatchDTO } from './matches.dto.js';
-import { TournamentsService } from '../tournaments/tournaments.service.js';
 import { JwtPayload } from '../auth/auth.controller.js';
 @Injectable()
 export class MatchesService {
@@ -138,7 +136,6 @@ async updateMatch(matchId: number, dto: UpdateMatchDTO, user: JwtPayload) {
             match.team1Score !== dto.team1Score ||
             match.team2Score !== dto.team2Score;
 
-        // Победитель изменился? (в плейофф это означает, что ветка ниже невалидна)
         const winnerChanged = match.winnerId !== winnerId;
 
         const updated = await this.prisma.$transaction(async (tx) => {

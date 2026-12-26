@@ -123,161 +123,179 @@ export class TournamentsService {
         });
     }
 
-    async startTournament(tournamentId: number) {
-        return this.prisma.$transaction(async (prisma) => {
-            const tournament = await prisma.tournament.findUnique({
-                where: { id: tournamentId },
-                include: { teams: true },
-            });
-
-            if (!tournament) {
-                throw new NotFoundException('Турнир не найден');
-            }
-
-            if (tournament.status !== "REGISTRATION") {
-                throw new BadRequestException('Турнир уже начат или завершен');
-            }
-
-
-            if (tournament.teams.length != tournament.maxParticipants) {
-                throw new BadRequestException(`Для начала турнира необходимо ${tournament.maxParticipants} команд`);
-            }
-
-            const updatedTournament = await prisma.tournament.update({
-                where: { id: tournamentId },
-                data: { status: "IN_PROGRESS" },
-            });
-
-            if (tournament.type === TournamentType.CHAMPIONSHIP) {
-                const round = await prisma.tournamentRound.create({
-                    data: {
-                        tournamentId: tournament.id,
-                        roundNumber: 1,
-                        name: 'Тур 1',
-                    },
+    async startTournament(tournamentId: number, user: JwtPayload) {
+        return this.prisma.$transaction(
+            async (tx) => {
+                const tournament = await tx.tournament.findUnique({
+                    where: { id: tournamentId },
+                    include: { teams: true },
                 });
 
-                const teams = tournament.teams;
-                const matchCreates = [];
-                let matchNumberInRound = 1;
+                if (!tournament) {
+                    throw new NotFoundException('Турнир не найден');
+                }
 
-                for (let i = 0; i < teams.length; i++) {
-                    for (let j = i + 1; j < teams.length; j++) {
-                        matchCreates.push(
-                            prisma.tournamentMatch.create({
+                const isOwner = tournament.creatorId === user?.userId;
+                const isSuperAdmin = user?.role === 'SUPER_ADMIN';
+                if (!isOwner && !isSuperAdmin) {
+                    throw new ForbiddenException(
+                        'Только создатель турнира или SUPER_ADMIN может запустить турнир',
+                    );
+                }
+
+                if (tournament.status !== 'REGISTRATION') {
+                    throw new BadRequestException('Турнир уже начат или завершен');
+                }
+
+                if (tournament.teams.length !== tournament.maxParticipants) {
+                    throw new BadRequestException(
+                        `Для начала турнира необходимо ${tournament.maxParticipants} команд`,
+                    );
+                }
+
+                const claim = await tx.tournament.updateMany({
+                    where: { id: tournamentId, status: 'REGISTRATION' },
+                    data: { status: 'IN_PROGRESS' },
+                });
+                if (claim.count === 0) {
+                    throw new BadRequestException('Турнир уже начат');
+                }
+
+                const updatedTournament = await tx.tournament.findUnique({
+                    where: { id: tournamentId },
+                });
+
+                if (tournament.type === TournamentType.CHAMPIONSHIP) {
+                    const round = await tx.tournamentRound.create({
+                        data: {
+                            tournamentId: tournament.id,
+                            roundNumber: 1,
+                            name: 'Тур 1',
+                        },
+                    });
+
+                    const teams = tournament.teams;
+                    let matchNumberInRound = 1;
+
+                    for (let i = 0; i < teams.length; i++) {
+                        for (let j = i + 1; j < teams.length; j++) {
+                            await tx.tournamentMatch.create({
                                 data: {
                                     roundId: round.id,
                                     matchNumberInRound: matchNumberInRound++,
                                     team1Id: teams[i].id,
                                     team2Id: teams[j].id,
                                 },
-                            })
+                            });
+                        }
+                    }
+
+                    return updatedTournament;
+                }
+
+                if (tournament.type === TournamentType.SINGLE_ELIMINATION) {
+                    const teamCount = tournament.teams.length;
+
+                    if (Math.log2(teamCount) % 1 !== 0) {
+                        throw new BadRequestException(
+                            'Для олимпийской системы количество команд должно быть степенью двойки',
                         );
                     }
-                }
-                await Promise.all(matchCreates);
-            }
-            else if (tournament.type === TournamentType.SINGLE_ELIMINATION) {
-                const teamCount = tournament.teams.length;
 
-                if (Math.log2(teamCount) % 1 !== 0) {
-                    throw new BadRequestException('Для олимпийской системы количество команд должно быть степенью двойки');
-                }
+                    const countOfRounds = Math.log2(teamCount);
 
-                const countOfRounds = Math.log2(teamCount);
-                
-                const teams = [...tournament.teams];
-                for (let i = teams.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [teams[i], teams[j]] = [teams[j], teams[i]];
-                }
-                
-                const roundCreates = [];
-                for (let i = 1; i <= countOfRounds; i++) {
-                    roundCreates.push(
-                        prisma.tournamentRound.create({
-                            data: {
-                                tournamentId: tournament.id,
-                                roundNumber: i,
-                                name: i === countOfRounds ? 'Финал' : `Раунд ${i}`,
-                            },
-                        })
-                    );
-                }
+                    const teams = [...tournament.teams];
+                    for (let i = teams.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [teams[i], teams[j]] = [teams[j], teams[i]];
+                    }
 
-                const createdRounds = await Promise.all(roundCreates);
-
-                // 2. Создаем матчи первого раунда (1/8, 1/4 или 1/2 финала)
-                const round1MatchCreates = [];
-                for (let i = 0; i < teams.length; i += 2) {
-                    round1MatchCreates.push(
-                        prisma.tournamentMatch.create({
-                            data: {
-                                roundId: createdRounds[0].id,
-                                matchNumberInRound: (i / 2) + 1,
-                                team1Id: teams[i].id,
-                                team2Id: teams[i + 1].id,
-                            },
-                        })
-                    );
-                }
-
-                let previousRoundMatches = await Promise.all(round1MatchCreates);
-
-                // 3. Создаем последующие раунды и связываем их с предыдущими
-                for (let r = 1; r < countOfRounds; r++) {
-                    const matchesInThisRound = previousRoundMatches.length / 2;
-                    const currentRoundMatchCreates = [];
-
-                    // Создаем матчи текущего раунда (победители пока не известны, team1Id и team2Id null)
-                    for (let i = 0; i < matchesInThisRound; i++) {
-                        currentRoundMatchCreates.push(
-                            prisma.tournamentMatch.create({
+                    const createdRounds = [];
+                    for (let i = 1; i <= countOfRounds; i++) {
+                        createdRounds.push(
+                            await tx.tournamentRound.create({
                                 data: {
-                                    roundId: createdRounds[r].id,
-                                    matchNumberInRound: i + 1,
+                                    tournamentId: tournament.id,
+                                    roundNumber: i,
+                                    name: i === countOfRounds ? 'Финал' : `Раунд ${i}`,
                                 },
-                            })
+                            }),
                         );
                     }
-                    const currentRoundMatches = await Promise.all(currentRoundMatchCreates);
 
-                    const updatePromises = [];
-                    for (let i = 0; i < currentRoundMatches.length; i++) {
-                        const currentMatch = currentRoundMatches[i];
-                        const prevMatch1 = previousRoundMatches[i * 2];
-                        const prevMatch2 = previousRoundMatches[i * 2 + 1];
+                    let previousRoundMatches = [];
+                    for (let i = 0; i < teams.length; i += 2) {
+                        previousRoundMatches.push(
+                            await tx.tournamentMatch.create({
+                                data: {
+                                    roundId: createdRounds[0].id,
+                                    matchNumberInRound: i / 2 + 1,
+                                    team1Id: teams[i].id,
+                                    team2Id: teams[i + 1].id,
+                                },
+                            }),
+                        );
+                    }
 
-                        updatePromises.push(
-                            prisma.tournamentMatch.update({
+                    for (let r = 1; r < countOfRounds; r++) {
+                        const matchesInThisRound = previousRoundMatches.length / 2;
+                        const currentRoundMatches = [];
+
+                        for (let i = 0; i < matchesInThisRound; i++) {
+                            currentRoundMatches.push(
+                                await tx.tournamentMatch.create({
+                                    data: {
+                                        roundId: createdRounds[r].id,
+                                        matchNumberInRound: i + 1,
+                                    },
+                                }),
+                            );
+                        }
+
+                        for (let i = 0; i < currentRoundMatches.length; i++) {
+                            const currentMatch = currentRoundMatches[i];
+                            const prevMatch1 = previousRoundMatches[i * 2];
+                            const prevMatch2 = previousRoundMatches[i * 2 + 1];
+
+                            await tx.tournamentMatch.update({
                                 where: { id: prevMatch1.id },
                                 data: {
                                     nextMatchId: currentMatch.id,
-                                    nextMatchSlot: "P1"
+                                    nextMatchSlot: 'P1',
                                 },
-                            }),
-                            prisma.tournamentMatch.update({
+                            });
+                            await tx.tournamentMatch.update({
                                 where: { id: prevMatch2.id },
                                 data: {
                                     nextMatchId: currentMatch.id,
-                                    nextMatchSlot: "P2"
+                                    nextMatchSlot: 'P2',
                                 },
-                            })
-                        );
-                    }
-                    await Promise.all(updatePromises);
+                            });
+                        }
 
-                    previousRoundMatches = currentRoundMatches;
+                        previousRoundMatches = currentRoundMatches;
+                    }
+
+                    return updatedTournament;
                 }
 
                 return updatedTournament;
-            }
-        });
+            },
+            { timeout: 20000 }, 
+        );
     }
 
-    async endTournament(tournamentId: number) {
+    async endTournament(tournamentId: number, user: JwtPayload) {
         const currentTournament = await this.findById(tournamentId);
         if (!currentTournament) return;
+
+        const isOwner = currentTournament.creatorId === user?.userId;
+        const isSuperAdmin = user?.role === 'SUPER_ADMIN';
+        if (!isOwner && !isSuperAdmin) {
+            throw new ForbiddenException(
+                'Только создатель турнира или SUPER_ADMIN может завершить турнир',
+            );
+        }
 
         const matchesTournament = await this.matchesService.getMatchesByTournamentId(tournamentId);
         if (!matchesTournament || matchesTournament.length === 0) return;

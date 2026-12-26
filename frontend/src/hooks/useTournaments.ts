@@ -14,7 +14,7 @@ export function useTournaments() {
                 console.log("i try")
                 const response = await axios.get('http://localhost:3000/api/tournaments/search', {
                     params: {
-                        ...(titleQuery && { title: titleQuery }),
+                        ...(titleQuery?.trim() && { title: titleQuery?.trim() }),
                         ...(typeFilter && { type: typeFilter }),
                     }
                 }
@@ -33,6 +33,7 @@ export function useTournaments() {
         };
         fetchTournaments()
     }, [titleQuery, typeFilter])
+    
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setTitleQuery(e.target.value);
     };
